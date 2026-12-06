@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灶边 · 私房菜单</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#F7F3EA;--card:#FFFDF8;--ink:#22201C;--ink2:#5C574E;--ink3:#9A9284;
+  --accent:#A6482B;--accent-soft:#EFE0D6;--line:rgba(34,32,28,.12);--line-soft:rgba(34,32,28,.07);
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 18% 8%,rgba(255,255,255,.75),transparent 45%),radial-gradient(circle at 85% 92%,rgba(166,72,43,.05),transparent 50%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Noto Serif SC","Songti SC",serif}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(247,243,234,.82);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line-soft)}
+.top-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:baseline;gap:10px;cursor:pointer;user-select:none}
+.brand-mark{font-family:"Noto Serif SC",serif;font-weight:900;font-size:21px;letter-spacing:.14em}
+.brand-sub{font-size:10px;letter-spacing:.28em;color:var(--ink3);text-transform:uppercase}
+.top-right{display:flex;align-items:center;gap:8px}
+.ghost-btn{border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s}
+.ghost-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.ghost-btn.solid{background:var(--ink);color:#FBF8F1;border-color:var(--ink)}
+.ghost-btn.danger{color:#A6482B;border-color:rgba(166,72,43,.35)}
+
+/* 首页 */
+.hero{padding:34px 0 26px}
+.eyebrow{font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(38px,7vw,60px);line-height:1.12;margin:0 0 8px;letter-spacing:.02em}
+.hero-desc{color:var(--ink2);font-size:14px;max-width:420px;font-weight:300;margin:6px 0 0}
+.stats{display:flex;gap:26px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.stat-num{font-family:"Noto Serif SC",serif;font-weight:700;font-size:22px;line-height:1}
+.stat-label{font-size:11px;color:var(--ink3);letter-spacing:.12em;margin-top:6px}
+
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:38px 0 16px;gap:12px;flex-wrap:wrap}
+.section-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:19px;letter-spacing:.04em}
+.section-tip{font-size:11px;color:var(--ink3);letter-spacing:.1em}
+
+.feature{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:var(--card);border-radius:22px;overflow:hidden;cursor:pointer;
+  box-shadow:0 1px 2px rgba(34,32,28,.04),0 14px 34px -18px rgba(34,32,28,.25);transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}
+.feature:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(34,32,28,.05),0 22px 44px -20px rgba(34,32,28,.3)}
+.feature-img{position:relative;overflow:hidden;min-height:230px;background:#E8E2D6}
+.feature-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.feature:hover .feature-img img{transform:scale(1.04)}
+.feature-body{padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.feature-kicker{font-size:10px;letter-spacing:.26em;color:var(--accent);text-transform:uppercase}
+.feature-name{font-family:"Noto Serif SC",serif;font-weight:900;font-size:26px;line-height:1.25}
+.feature-en{font-size:11px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
+.feature-intro{font-size:13px;color:var(--ink2);font-weight:300;line-height:1.75;margin:2px 0 4px}
+.feature-meta{display:flex;gap:14px;font-size:11px;color:var(--ink3);letter-spacing:.06em;flex-wrap:wrap}
+
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-top:6px}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:13px;cursor:pointer;font-family:inherit;transition:.22s;letter-spacing:.04em}
+.chip:hover{border-color:var(--ink3);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#FBF8F1}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px;margin-top:22px}
+.dish-card{cursor:pointer;position:relative}
+.dish-pic{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:#E8E2D6;box-shadow:0 1px 2px rgba(34,32,28,.05)}
+.dish-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.dish-card:hover .dish-pic img{transform:scale(1.05)}
+.dish-tag{position:absolute;left:10px;top:10px;font-size:10px;letter-spacing:.1em;background:rgba(255,253,248,.92);color:var(--ink2);padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.dish-add{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,253,248,.94);border:none;color:var(--ink);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:.2s;padding-bottom:2px}
+.dish-add:hover{background:var(--ink);color:#fff;transform:scale(1.06)}
+.dish-add.in{background:var(--accent);color:#fff}
+.dish-edit{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;background:rgba(34,32,28,.82);border:none;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dish-text{padding:12px 2px 0}
+.dish-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;letter-spacing:.03em}
+.dish-en{display:block;font-size:10px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;margin-top:2px}
+.dish-meta{display:flex;gap:10px;font-size:11px;color:var(--ink3);margin-top:7px}
+
+.logs{margin-top:8px;border-top:1px solid var(--line-soft)}
+.log-row{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.log-date{font-size:11px;color:var(--ink3);letter-spacing:.06em;flex:0 0 74px;padding-top:2px}
+.log-main{flex:1;min-width:0}
+.log-name{font-family:"Noto Serif SC",serif;font-weight:600;font-size:14px}
+.log-note{font-size:12px;color:var(--ink2);font-weight:300;margin-top:2px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 详情 */
+.detail{padding-bottom:110px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:18px 0 14px;font-size:12px;color:var(--ink2);cursor:pointer;letter-spacing:.08em;background:none;border:none;font-family:inherit;padding:0}
+.back:hover{color:var(--ink)}
+.dish-hero{border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#E8E2D6}
+.dish-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.dish-hero-tag{position:absolute;left:16px;bottom:16px;background:rgba(255,253,248,.93);padding:5px 13px;border-radius:999px;font-size:11px;letter-spacing:.1em;color:var(--ink2)}
+.dish-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 6px}
+.dish-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(28px,5vw,38px);line-height:1.2;margin:0}
+.dish-title-en{font-size:11px;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase;margin-top:6px}
+.dish-intro{font-size:14px;color:var(--ink2);font-weight:300;line-height:1.9;margin:14px 0 0;max-width:640px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border-radius:14px;overflow:hidden;margin:26px 0 6px}
+.spec-cell{background:var(--card);padding:13px 14px}
+.spec-k{font-size:10px;letter-spacing:.14em;color:var(--ink3)}
+.spec-v{font-size:13px;margin-top:3px;color:var(--ink)}
+
+.block{margin-top:40px}
+.block-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.block-title span.t{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18px;letter-spacing:.05em}
+.block-title span.n{font-size:10px;color:var(--ink3);letter-spacing:.16em}
+
+.ing{display:grid;grid-template-columns:1fr auto;gap:0;border-top:1px solid var(--line-soft)}
+.ing-name,.ing-amt{padding:10px 2px;border-bottom:1px solid var(--line-soft);font-size:13px}
+.ing-name{color:var(--ink)}
+.ing-amt{color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.step-no{font-family:"Noto Serif SC",serif;font-weight:700;font-size:13px;color:var(--accent);flex:0 0 26px;padding-top:3px;letter-spacing:.04em}
+.step-body{flex:1;min-width:0}
+.step-t{font-size:14px;line-height:1.85}
+.step-tip{margin-top:8px;font-size:12px;color:var(--ink2);font-weight:300;background:var(--accent-soft);border-radius:10px;padding:8px 12px;display:inline-block;line-height:1.7}
+.step-tip b{font-weight:500;color:var(--accent);letter-spacing:.06em;margin-right:5px}
+
+.log-list{position:relative;padding-left:20px}
+.log-list::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.log-item{position:relative;padding:0 0 22px}
+.log-item::before{content:"";position:absolute;left:-20px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink3)}
+.log-item:first-child::before{border-color:var(--accent);background:var(--accent)}
+.log-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.log-d{font-size:11px;color:var(--ink3);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.log-ver{font-size:10px;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);padding:1px 7px;border-radius:999px}
+.stars{font-size:11px;color:var(--accent);letter-spacing:2px}
+.log-text{font-size:13px;color:var(--ink2);font-weight:300;line-height:1.85;margin-top:6px}
+.log-add{margin-top:4px;border:1px dashed var(--line);background:transparent;color:var(--ink3);font-size:12px;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s}
+.log-add:hover{border-color:var(--accent);color:var(--accent)}
+
+.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(247,243,234,.98),rgba(247,243,234,.85) 60%,transparent)}
+.action-inner{max-width:1080px;margin:0 auto;display:flex;gap:10px}
+.btn-primary{flex:1;background:var(--ink);color:#FBF8F1;border:none;border-radius:14px;padding:15px;font-size:14px;letter-spacing:.1em;cursor:pointer;font-family:inherit;transition:.25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:hover{background:#000;transform:translateY(-1px)}
+.btn-primary.done{background:var(--accent)}
+
+/* 点菜抽屉 */
+.mask{position:fixed;inset:0;background:rgba(28,26,22,.42);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper);border-radius:24px 24px 0 0;max-height:86vh;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.8,.25,1);box-shadow:0 -20px 60px rgba(0,0,0,.18)}
+.drawer.on{transform:translateY(0)}
+.drawer-head{padding:20px 22px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-soft)}
+.drawer-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:18px;letter-spacing:.06em}
+.drawer-body{overflow-y:auto;padding:6px 22px 8px}
+.cart-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.cart-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 52px;background:#E8E2D6}
+.cart-info{flex:1;min-width:0}
+.cart-name{font-family:"Noto Serif SC",serif;font-weight:600;font-size:14px}
+.cart-note{font-size:11px;color:var(--ink3);margin-top:2px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px;line-height:1;color:var(--ink2);font-family:inherit}
+.qty button:hover{border-color:var(--ink);color:var(--ink)}
+.qty span{font-size:13px;min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
+.note-input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:13px;background:var(--card);color:var(--ink);resize:none;margin-top:12px}
+.note-input:focus{outline:none;border-color:var(--ink3)}
+.drawer-foot{padding:14px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft)}
+.empty{text-align:center;padding:40px 0;color:var(--ink3);font-size:13px}
+
+.receipt{background:var(--card);border-radius:6px;padding:26px 22px 30px;font-family:"Noto Serif SC",serif;position:relative;margin:16px 0 8px}
+.receipt h4{text-align:center;font-size:17px;letter-spacing:.3em;margin:0 0 4px;font-weight:700}
+.receipt .sub{text-align:center;font-size:10px;letter-spacing:.16em;color:var(--ink3);font-family:"Noto Sans SC",sans-serif;margin-bottom:18px}
+.receipt .line{border-top:1px dashed var(--line);margin:14px 0}
+.rc-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;font-family:"Noto Sans SC",sans-serif}
+.rc-total{display:flex;justify-content:space-between;font-size:13px;padding-top:10px;font-weight:500;font-family:"Noto Sans SC",sans-serif}
+.rc-note{font-size:11px;color:var(--ink3);margin-top:14px;line-height:1.8;font-family:"Noto Sans SC",sans-serif;font-weight:300}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;background:var(--ink);color:#FBF8F1;border:none;border-radius:999px;padding:13px 22px;font-size:13px;letter-spacing:.08em;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(34,32,28,.28);display:none;align-items:center;gap:8px;transition:.25s}
+.fab.show{display:flex}
+.fab:hover{transform:translateY(-2px)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:80;background:rgba(34,32,28,.94);color:#FBF8F1;font-size:12px;letter-spacing:.06em;padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;max-width:80vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 编辑器 ============ */
+.edit-bar{position:fixed;left:0;right:0;top:0;z-index:70;background:#22201C;color:#F3EEE2;padding:8px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.06em}
+.edit-bar.on{display:flex}
+.edit-bar .dot{width:6px;height:6px;border-radius:50%;background:#8FBF7F;display:inline-block;margin-right:6px}
+.edit-bar .dot.off{background:#C98A6A}
+.edit-bar-actions{display:flex;gap:8px;align-items:center}
+.mini{font-size:11px;padding:5px 11px;border-radius:999px;border:1px solid rgba(243,238,226,.35);background:transparent;color:#F3EEE2;cursor:pointer;font-family:inherit;white-space:nowrap}
+.mini:hover{border-color:#F3EEE2}
+.mini.primary{background:#F3EEE2;color:#22201C;border-color:#F3EEE2}
+
+.form-mask{position:fixed;inset:0;background:rgba(28,26,22,.45);z-index:90;display:none}
+.form-mask.on{display:block}
+.form{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--paper);border-radius:22px 22px 0 0;max-height:92vh;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .4s cubic-bezier(.2,.8,.25,1)}
+.form.on{transform:translateY(0)}
+.form-head{padding:18px 20px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-soft)}
+.form-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;letter-spacing:.06em}
+.form-body{overflow-y:auto;padding:16px 20px 8px;flex:1}
+.form-foot{padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);display:flex;gap:10px}
+.field{margin-bottom:16px}
+.label{display:block;font-size:11px;letter-spacing:.14em;color:var(--ink3);margin-bottom:6px}
+.input,.textarea,.select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-family:inherit;font-size:14px;background:var(--card);color:var(--ink);transition:.2s}
+.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--ink3);background:#fff}
+.textarea{resize:vertical;line-height:1.7}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.hint{font-size:11px;color:var(--ink3);margin-top:5px;line-height:1.6}
+
+.cover-drop{border:1px dashed var(--line);border-radius:14px;padding:10px;display:flex;gap:12px;align-items:center;cursor:pointer;background:var(--card);transition:.2s}
+.cover-drop:hover{border-color:var(--ink3)}
+.cover-preview{width:92px;height:70px;border-radius:9px;object-fit:cover;background:#E8E2D6;flex:0 0 92px}
+.cover-drop-text{font-size:12px;color:var(--ink2)}
+.cover-drop-text small{display:block;font-size:10px;color:var(--ink3);margin-top:3px}
+
+.ing-row{display:grid;grid-template-columns:1.2fr .8fr 30px;gap:8px;margin-bottom:8px;align-items:center}
+.ing-del{border:none;background:transparent;color:var(--ink3);cursor:pointer;font-size:16px;padding:0;line-height:1}
+
+.gh-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);margin-bottom:14px}
+.gh-box h5{margin:0 0 4px;font-size:13px;font-weight:500;letter-spacing:.04em}
+.gh-box p{margin:0 0 10px;font-size:11px;color:var(--ink3);line-height:1.7}
+
+.spin{display:inline-block;width:12px;height:12px;border:1.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .hero{padding:24px 0 18px}
+  .stats{gap:20px}
+  .feature{grid-template-columns:1fr}
+  .feature-img{min-height:0;aspect-ratio:16/10}
+  .feature-body{padding:18px 20px 22px}
+  .feature-name{font-size:21px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px 12px}
+  .dish-name{font-size:15px}
+  .spec{grid-template-columns:repeat(2,1fr)}
+  .section-head{margin:30px 0 12px}
+  .fab{display:none !important}
+  .detail{padding-bottom:96px}
+  .row3{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="edit-bar" id="editBar">
+  <span><span class="dot off" id="syncDot"></span><span id="syncText">本地编辑</span></span>
+  <span class="edit-bar-actions">
+    <button class="mini" onclick="openSettings()">同步设置</button>
+    <button class="mini primary" id="saveBtn" onclick="publishAll()">保存并上线</button>
+    <button class="mini" onclick="exitEdit()">退出</button>
+  </span>
+</div>
+
+<header class="top" id="top">
+  <div class="top-inner">
+    <div class="brand" id="brand" onclick="tapBrand()">
+      <span class="brand-mark serif">灶边</span>
+      <span class="brand-sub">Private Kitchen</span>
+    </div>
+    <div class="top-right">
+      <button class="ghost-btn" onclick="openCart()">今晚菜单 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div class="mask" id="mask" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-title serif">今晚菜单</div>
+    <button class="ghost-btn" onclick="closeCart()">收起</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="form-mask" id="formMask" onclick="closeForm()"></div>
+<aside class="form" id="form">
+  <div class="form-head">
+    <div class="form-title serif" id="formTitle">编辑菜品</div>
+    <button class="ghost-btn" onclick="closeForm()">关闭</button>
+  </div>
+  <div class="form-body" id="formBody"></div>
+  <div class="form-foot" id="formFoot"></div>
+</aside>
+
+<button class="fab" id="fab" onclick="openCart()">点菜 · <span id="fabCount">0</span></button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   数据层
+   - 首次加载：先读 data.json（线上），取不到用内置默认
+   - 本地编辑优先：localStorage 里有草稿就用草稿
+   ========================================================= */
+const LS_DATA = "zaobian_data_v2";
+const LS_CART = "zaobian_cart_v1";
+const LS_GH   = "zaobian_gh_v1";
+const LS_DRAFT_FLAG = "zaobian_dirty_v2";
+
+const DEFAULT_DATA = {
+  site: {
+    brand: "灶边",
+    heroTitle: "今晚，吃点什么",
+    heroDesc: "这上面的每一道，都是在家里反复做过、改过的版本。想吃什么直接点，我会照着做。"
+  },
+  dishes: [
+    {id:"chicken", name:"葱油焖鸡", en:"Scallion Braised Chicken", cat:"硬菜", featured:true,
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B6ksbOo95oOoKGxkYy1c3IU7nbc",
+     intro:"整道菜的骨架是一勺葱油。葱白炸到焦黄捞出，油留着煎鸡，最后再把葱段回锅——香气分两次进来，比一次全放更立体。",
+     tags:["宴客首选","不辣","一锅到底"], time:"45 分钟", level:"★☆☆", serve:"3–4 人", spicy:0,
+     ingredients:[["三黄鸡","半只，约 700g"],["小葱","1 大把，约 100g"],["姜","1 块，切片"],["生抽","3 汤匙"],["老抽","半汤匙"],["料酒","2 汤匙"],["冰糖","8g"],["食用油","3 汤匙"],["盐","少许"]],
+     steps:[
+       {t:"鸡斩成 4cm 见方的块，冷水下锅，水开后再焯 2 分钟，捞出用温水冲净浮沫，彻底沥干。",tip:"沥干这一步别省，带水下锅会溅油，也不容易煎出焦边。"},
+       {t:"冷油下葱白段，全程最小火慢炸 6–8 分钟，葱段变成深焦黄就捞出，葱油留在锅里。",tip:"葱一旦发黑就发苦，宁可早捞。"},
+       {t:"葱油里下姜片和鸡块，中大火煎到四面金黄，边缘微微焦脆。"},
+       {t:"沿锅边淋料酒，加生抽、老抽、冰糖，倒热水至鸡块一半高度，大火烧开转小火盖盖焖 18 分钟。"},
+       {t:"开盖转大火收汁，汤汁挂在鸡块上时，把炸好的葱段回锅翻匀，出锅。"}
+     ],
+     logs:[
+       {date:"2026-11-08",ver:"v1",star:3,note:"第一次做。焯水后没沥干直接下锅，油溅得厉害；生抽放了 4 勺，收完汁明显偏咸。下次减到 3 勺。"},
+       {date:"2026-11-22",ver:"v2",star:4,note:"加了指甲盖大的一块陈皮同焖，腥味几乎没有了。冰糖从 10g 降到 8g，咸甜更平衡。"},
+       {date:"2026-12-03",ver:"v3",star:5,note:"焖 18 分钟是临界点，20 分钟肉就散了。宴客版收汁前加 6 只小鲍鱼，汤汁会更稠更鲜。"}
+     ]},
+    {id:"fish", name:"清蒸鲈鱼", en:"Steamed Sea Bass", cat:"硬菜",
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N9rCbSKefoiZY3xnkvKcZkt1nGb",
+     intro:"蒸鱼只有三个动作：控水、足汽、泼油。所有失败基本都出在第一步——鱼身和盘底的水没处理干净。",
+     tags:["零失败","高蛋白","15 分钟"], time:"20 分钟", level:"★☆☆", serve:"2–3 人", spicy:0,
+     ingredients:[["鲜活鲈鱼","1 条，600g 左右"],["姜","1 块"],["小葱","3 根"],["蒸鱼豉油","3 汤匙"],["料酒","1 汤匙"],["食用油","2 汤匙"],["盐","极少"]],
+     steps:[
+       {t:"鱼处理干净，两面各划两刀，用料酒和一点点盐抹匀，静置 10 分钟。"},
+       {t:"盘底横放两根葱、几片姜，把鱼架在上面，鱼腹里也塞姜片——让蒸汽能从底下穿过。"},
+       {t:"水完全烧开再上锅，大火蒸 8 分钟（600g），关火后不开盖焖 2 分钟。"},
+       {t:"取出后把盘中蒸出的水全部倒掉，旧葱姜也丢掉。"},
+       {t:"铺上新鲜葱丝姜丝，淋蒸鱼豉油，另起锅烧 2 汤匙油至冒烟，均匀泼在葱丝上。"}
+     ],
+     logs:[
+       {date:"2026-10-19",ver:"v1",star:4,note:"8 分钟刚好，鱼眼凸出、脊骨微红。盘里的水忘了倒，底部有点腥。"},
+       {date:"2026-11-15",ver:"v2",star:5,note:"倒水这步补上之后完全不同。豉油一定要最后淋，早放鱼肉会紧。"}
+     ]},
+    {id:"shrimp", name:"蒜蓉粉丝蒸虾", en:"Steamed Prawns with Garlic & Vermicelli", cat:"硬菜",
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XkHybchlOoB3sxxGIkCcvWzynlg",
+     intro:"金银蒜是这道菜的全部。一半蒜炸香、一半蒜生用，蒸出来才有层次，不会只有一股冲鼻的蒜味。",
+     tags:["颜值担当","蒜香","20 分钟"], time:"25 分钟", level:"★★☆", serve:"3–4 人", spicy:1,
+     ingredients:[["基围虾","12 只"],["龙口粉丝","1 小把"],["大蒜","1 整头"],["蒸鱼豉油","2 汤匙"],["食用油","4 汤匙"],["小米辣","1 个"],["小葱","1 根"]],
+     steps:[
+       {t:"粉丝温水泡 8 分钟至软，剪短铺在盘底。"},
+       {t:"虾剪去虾枪，从背部剖开去虾线，尾巴保持相连，摊开摆在粉丝上。"},
+       {t:"蒜切末分两份。一份冷油小火炸到金黄，连油一起倒进另一份生蒜里，加豉油拌匀，成为金银蒜。"},
+       {t:"把蒜蓉酱均匀铺在虾肉上，水开后大火蒸 6 分钟。"},
+       {t:"撒葱花和小米辣圈，泼一勺热油。"}
+     ],
+     logs:[
+       {date:"2026-11-29",ver:"v1",star:4,note:"第一次全用生蒜，蒜味太冲。改成金银蒜之后香气柔和很多。"},
+       {date:"2026-12-05",ver:"v2",star:5,note:"蒸 6 分钟正好，7 分钟虾肉就开始回缩。粉丝吸饱汤汁才是这道菜的隐藏主角。"}
+     ]},
+    {id:"beef", name:"番茄炖牛腩", en:"Tomato Beef Stew", cat:"汤锅",
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FsS2bXENVoheLAxlOPDcrwL2nqW",
+     intro:"番茄分两次下：第一次炒成沙做汤底，最后一次留住果肉。加一勺番茄膏，是味道能立起来的原因。",
+     tags:["炖煮","适合冬天","可提前做"], time:"110 分钟", level:"★★☆", serve:"4 人", spicy:0,
+     ingredients:[["牛腩","800g"],["番茄","4 个，大个"],["洋葱","半个"],["姜","4 片"],["番茄膏","1 汤匙"],["料酒","2 汤匙"],["盐","适量"],["香菜","少许"]],
+     steps:[
+       {t:"牛腩切 3cm 块，冷水下锅，加姜片和料酒，煮开撇净浮沫后捞出温水洗净。"},
+       {t:"锅中少油炒香洋葱和姜片，下 2 个切块的番茄，中火炒到完全出沙、变成糊状，加番茄膏再炒 1 分钟。"},
+       {t:"倒入牛腩翻炒裹匀，加热水没过 2cm，大火烧开后转最小火炖 80 分钟。"},
+       {t:"放入剩下 2 个番茄块，继续炖 20 分钟，加盐调味。"},
+       {t:"盛出撒香菜。隔夜再热一次，味道会更厚。"}
+     ],
+     logs:[
+       {date:"2026-11-11",ver:"v1",star:4,note:"一次把番茄全放了，炖完果肉化没了，汤有点寡。分两次下确实不一样。"},
+       {date:"2026-11-30",ver:"v2",star:5,note:"番茄膏是关键，一小勺顶三个番茄的浓度。牛腩选带筋的部位，炖够时间会糯。"}
+     ]},
+    {id:"beans", name:"干煸四季豆", en:"Dry-fried Green Beans", cat:"热炒",
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KKeJbyJOAoyk3cxpaWmccp6in9e",
+     intro:"家里做不需要半锅油。不粘锅干煸加焖，豆角照样起皱。但有一条不能商量——必须彻底熟透。",
+     tags:["下饭","少油版","20 分钟"], time:"20 分钟", level:"★☆☆", serve:"2–3 人", spicy:2,
+     ingredients:[["四季豆","400g"],["干辣椒","8 个"],["花椒","1 小勺"],["蒜","4 瓣"],["牛肉末或猪肉末","50g，可选"],["盐","适量"],["糖","半小勺"]],
+     steps:[
+       {t:"四季豆掐头去尾，掰成 6cm 段，洗净后一定擦干。"},
+       {t:"不粘锅少油，中火煸 5 分钟至表皮起皱，加盖焖 3 分钟确保熟透，盛出。"},
+       {t:"锅留底油，下肉末炒散至微焦，加干辣椒、花椒、蒜末炒香。"},
+       {t:"倒回四季豆，加盐和半小勺糖，大火翻匀 1 分钟出锅。"}
+     ],
+     logs:[
+       {date:"2026-11-05",ver:"v1",star:3,note:"煸的时间不够，豆角还有点生脆，口感对但心里不踏实。之后固定加 3 分钟盖焖。"},
+       {date:"2026-11-26",ver:"v2",star:4,note:"加半勺糖提鲜很明显。干辣椒提前剪段去籽，辣度更可控。"}
+     ]},
+    {id:"tofu", name:"麻婆豆腐", en:"Mapo Tofu", cat:"热炒",
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NpjMbyuiuoIhotx5owDcZP6snKe",
+     intro:"豆腐先用淡盐水焯一分钟，后面怎么翻都不容易碎。花椒粉关火后再撒，早了会发苦。",
+     tags:["川味","快手","下饭"], time:"20 分钟", level:"★★☆", serve:"2–3 人", spicy:3,
+     ingredients:[["嫩豆腐","1 盒，约 400g"],["牛肉末","80g"],["郫县豆瓣","1.5 汤匙"],["豆豉","1 小勺"],["蒜苗","1 根"],["花椒粉","适量"],["淀粉水","3 汤匙"],["高汤或水","150ml"]],
+     steps:[
+       {t:"豆腐切 2cm 块，放入淡盐水中焯 1 分钟，捞出沥干。"},
+       {t:"冷油下牛肉末，中小火炒到酥香出油，加豆瓣和豆豉炒出红油。"},
+       {t:"倒入高汤烧开，下豆腐块，用锅铲背面轻推，小火煨 3 分钟。"},
+       {t:"分三次勾芡，每次汤汁收紧再加下一次，这样芡才挂得住。"},
+       {t:"关火，撒花椒粉和蒜苗末。"}
+     ],
+     logs:[
+       {date:"2026-10-28",ver:"v1",star:4,note:"一次勾完芡，汤汁全沉底了。分三次确实挂得住。"},
+       {date:"2026-11-18",ver:"v2",star:5,note:"花椒粉最后撒是分水岭，之前早放总觉得有股药味。"}
+     ]},
+    {id:"chicken2", name:"凉拌鸡丝", en:"Hand-pulled Chicken Salad", cat:"冷菜",
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PD6nbL4i3ozjBixeykfcb9kpnad",
+     intro:"鸡胸煮完别急着捞，关火焖五分钟，肉纤维会松开一半。手撕比刀切更挂汁，这是它好吃的全部秘密。",
+     tags:["低脂","开胃","15 分钟"], time:"25 分钟", level:"★☆☆", serve:"2 人", spicy:2,
+     ingredients:[["鸡胸肉","1 块，约 250g"],["黄瓜","1 根"],["蒜末","2 瓣"],["生抽","2 汤匙"],["香醋","1 汤匙"],["红油","2 汤匙"],["糖","半小勺"],["熟芝麻","少许"]],
+     steps:[
+       {t:"鸡胸冷水下锅，加姜片和料酒，水开后煮 12 分钟，关火焖 5 分钟。"},
+       {t:"捞出立刻放入冰水，彻底凉透后顺着纹理手撕成丝。"},
+       {t:"黄瓜切细丝垫底，鸡丝铺在上面。"},
+       {t:"蒜末、生抽、香醋、红油、糖调匀，淋上，撒芝麻。"}
+     ],
+     logs:[
+       {date:"2026-09-24",ver:"v1",star:4,note:"第一次煮了 15 分钟，肉有点柴。改成 12 分钟加焖 5 分钟，嫩很多。"},
+       {date:"2026-11-02",ver:"v2",star:5,note:"冰水这一步不能省，热着撕会散成渣。"}
+     ]},
+    {id:"greens", name:"香菇扒菜心", en:"Bok Choy with Shiitake", cat:"热炒",
+     cover:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P53IbqE6Wo88MIxvsztcaanknHc",
+     intro:"一桌菜里最先被夹完的往往是它。焯水时加几滴油和一点盐，绿色能定住。",
+     tags:["清口","解腻","10 分钟"], time:"15 分钟", level:"★☆☆", serve:"2–3 人", spicy:0,
+     ingredients:[["菜心","300g"],["干香菇","6 朵"],["蚝油","1 汤匙"],["生抽","1 汤匙"],["淀粉水","2 汤匙"],["蒜","2 瓣"],["油","少许"]],
+     steps:[
+       {t:"干香菇提前泡发，泡菇水留着。香菇表面切十字花刀。"},
+       {t:"水烧开加几滴油和一点盐，菜心焯 30 秒，捞出立刻过凉水，沥干摆盘。"},
+       {t:"锅中少油炒香蒜末，下香菇翻炒，加泡菇水、蚝油、生抽，小火煨 3 分钟。"},
+       {t:"淋淀粉水勾薄芡，连汁浇在菜心上。"}
+     ],
+     logs:[
+       {date:"2026-10-12",ver:"v1",star:4,note:"菜心焯久了发黄。30 秒足够，过凉水能保住脆度。"},
+       {date:"2026-11-25",ver:"v2",star:5,note:"泡菇水是免费的鲜味，别倒。"}
+     ]}
+  ]
+};
+
+let DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let cart = JSON.parse(localStorage.getItem(LS_CART) || "{}");
+let filter = "全部";
+let receiptMode = false;
+let cartNote = "";
+let editMode = false;
+let brandTaps = 0, brandTimer = null;
+let dirty = localStorage.getItem(LS_DRAFT_FLAG) === "1";
+let editingIndex = -1;
+
+/* ---------- 加载 ---------- */
+async function boot(){
+  let remote=null;
+  try{
+    const r=await fetch("./data.json",{cache:"no-store"});
+    if(r.ok){ const j=await r.json(); if(j && j.dishes && j.dishes.length) remote=j; }
+  }catch(e){}
+
+  const localRaw=localStorage.getItem(LS_DATA);
+  const localDirty=localStorage.getItem(LS_DRAFT_FLAG)==="1";
+
+  if(localDirty && localRaw){
+    try{ DATA=JSON.parse(localRaw); dirty=true; }catch(e){}
+    if(remote){ localStorage.setItem("zaobian_remote_cache", JSON.stringify(remote)); }
+    setTimeout(()=>toast("检测到本机有未发布的改动，编辑栏可以发布或丢弃",3000),600);
+  }else if(remote){
+    DATA=remote; dirty=false;
+    localStorage.setItem(LS_DATA, JSON.stringify(remote));
+  }else if(localRaw){
+    try{ DATA=JSON.parse(localRaw); }catch(e){}
+  }
+
+  if(!DATA.site) DATA.site=DEFAULT_DATA.site;
+  route();
+  updateSyncBadge();
+}
+
+async function resetToRemote(){
+  if(!confirm("丢弃本机未发布的改动，重新拉取线上版本？")) return;
+  localStorage.removeItem(LS_DATA);
+  localStorage.removeItem(LS_DRAFT_FLAG);
+  dirty=false;
+  await boot();
+  closeForm();
+  toast("已同步线上版本");
+}
+
+/* ---------- 工具 ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function toast(msg,ms){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("on");
+  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove("on"), ms||1800);
+}
+function saveLocal(){ localStorage.setItem(LS_DATA, JSON.stringify(DATA)); }
+function markDirty(v){
+  dirty = v;
+  if(v) localStorage.setItem(LS_DRAFT_FLAG,"1"); else localStorage.removeItem(LS_DRAFT_FLAG);
+  updateSyncBadge();
+}
+function uid(){ return "d"+Date.now().toString(36); }
+function getDish(id){ return DATA.dishes.find(d=>d.id===id); }
+function getLogs(d){ return [...(d.logs||[])].sort((a,b)=> a.date<b.date?1:-1); }
+function allLogs(){
+  let out=[];
+  DATA.dishes.forEach(d=>getLogs(d).forEach(l=>out.push({...l, dish:d.name, id:d.id})));
+  return out.sort((a,b)=> a.date<b.date?1:-1);
+}
+
+/* ---------- 点菜 ---------- */
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function saveCart(){ localStorage.setItem(LS_CART, JSON.stringify(cart)); }
+function syncCartUI(){
+  const n = cartCount();
+  const a=document.getElementById("cartCount"), b=document.getElementById("fabCount");
+  if(a) a.textContent = n;
+  if(b) b.textContent = n;
+  document.getElementById("fab").classList.toggle("show", n>0 && !location.hash.startsWith("#/dish/"));
+}
+function addToCart(id){
+  cart[id] = (cart[id]||0)+1; saveCart(); syncCartUI();
+  toast(`已加入 · ${getDish(id).name}`);
+  document.querySelectorAll(`.dish-add[data-id="${id}"]`).forEach(b=>{ b.classList.add("in"); b.textContent="✓"; });
+  if(location.hash.startsWith("#/dish/")){
+    const btn=document.getElementById("addBtn");
+    if(btn){ btn.classList.add("done"); btn.textContent=`已在今晚菜单 · ${cart[id]} 份`; }
+  }
+}
+function changeQty(id,delta){
+  cart[id]=(cart[id]||0)+delta; if(cart[id]<=0) delete cart[id];
+  saveCart(); syncCartUI(); renderDrawer();
+}
+function openCart(){ receiptMode=false; renderDrawer();
+  document.getElementById("mask").classList.add("on");
+  document.getElementById("drawer").classList.add("on"); }
+function closeCart(){
+  document.getElementById("mask").classList.remove("on");
+  document.getElementById("drawer").classList.remove("on"); }
+
+function renderDrawer(){
+  const body=document.getElementById("drawerBody"), foot=document.getElementById("drawerFoot");
+  const ids=Object.keys(cart).filter(id=>getDish(id));
+  if(ids.length===0){
+    body.innerHTML=`<div class="empty">还没有点菜<br><span style="font-size:11px">在菜单里点右下角的 + 就好</span></div>`;
+    foot.innerHTML=`<button class="btn-primary" onclick="closeCart()">去看看菜单</button>`;
+    return;
+  }
+  if(receiptMode){
+    const d0=new Date();
+    const ds=`${d0.getFullYear()}.${String(d0.getMonth()+1).padStart(2,"0")}.${String(d0.getDate()).padStart(2,"0")}`;
+    const note=cartNote.trim();
+    body.innerHTML=`<div class="receipt">
+      <h4 class="serif">今 晚 菜 单</h4>
+      <div class="sub">${esc(DATA.site.brand)} · 家庭厨房 · ${ds}</div>
+      <div class="line"></div>
+      ${ids.map(id=>{const d=getDish(id);return `<div class="rc-row"><span>${esc(d.name)}${cart[id]>1?` ×${cart[id]}`:""}</span><span>${esc(d.cat||"")}</span></div>`;}).join("")}
+      <div class="line"></div>
+      <div class="rc-total"><span>共 ${ids.length} 道 · ${cartCount()} 份</span><span>谢谢光临</span></div>
+      ${note?`<div class="rc-note">备注：${esc(note)}</div>`:""}
+    </div>`;
+    foot.innerHTML=`<div style="display:flex;gap:10px">
+      <button class="ghost-btn" style="flex:1;padding:14px" onclick="receiptMode=false;renderDrawer()">返回修改</button>
+      <button class="btn-primary" style="flex:1.4" onclick="copyReceipt()">复制这份菜单</button></div>`;
+    return;
+  }
+  body.innerHTML=ids.map(id=>{
+    const d=getDish(id);
+    return `<div class="cart-row">
+      <img class="cart-thumb" src="${esc(d.cover)}" alt="">
+      <div class="cart-info"><div class="cart-name serif">${esc(d.name)}</div>
+      <div class="cart-note">${esc(d.time||"")} · ${esc((d.tags&&d.tags[0])||"")}</div></div>
+      <div class="qty"><button onclick="changeQty('${id}',-1)">−</button><span>${cart[id]}</span><button onclick="changeQty('${id}',1)">+</button></div>
+    </div>`;
+  }).join("")+`<textarea class="note-input" id="noteInput" rows="2" oninput="cartNote=this.value" placeholder="口味、忌口，写这里（少盐 / 不要香菜 / 辣一点）">${esc(cartNote)}</textarea><div style="height:8px"></div>`;
+  foot.innerHTML=`<button class="btn-primary" onclick="receiptMode=true;renderDrawer()">生成点菜单 · ${cartCount()} 份</button>`;
+}
+function copyReceipt(){
+  const ids=Object.keys(cart).filter(id=>getDish(id));
+  const note=cartNote.trim();
+  const txt="今晚菜单\n"+ids.map(id=>`· ${getDish(id).name}${cart[id]>1?` ×${cart[id]}`:""}`).join("\n")
+    +`\n共 ${ids.length} 道菜`+(note?`\n备注：${note}`:"");
+  navigator.clipboard?.writeText(txt).then(()=>toast("已复制，可以直接发给他")).catch(()=>toast("复制失败，请手动选择"));
+}
+
+/* ---------- 路由 ---------- */
+function go(hash){ location.hash=hash; }
+function route(){
+  const h=location.hash.replace(/^#/,"")||"/";
+  window.scrollTo({top:0,behavior:"instant"});
+  if(h.startsWith("/dish/")){
+    const d=getDish(h.split("/")[2]);
+    if(d){ renderDetail(d); return; }
+  }
+  renderHome();
+}
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  const cats=["全部",...new Set(DATA.dishes.map(d=>d.cat).filter(Boolean))];
+  const list=filter==="全部"?DATA.dishes:DATA.dishes.filter(d=>d.cat===filter);
+  const feat=DATA.dishes.find(d=>d.featured)||DATA.dishes[0];
+  const logs=allLogs().slice(0,4);
+  const totalLogs=DATA.dishes.reduce((a,d)=>a+(d.logs?d.logs.length:0),0);
+
+  document.getElementById("app").innerHTML=`
+  <section class="hero">
+    <div class="eyebrow">Home Kitchen · 家庭菜单</div>
+    <h1 class="serif">${esc(DATA.site.heroTitle)}</h1>
+    <p class="hero-desc">${esc(DATA.site.heroDesc)}</p>
+    <div class="stats">
+      <div><div class="stat-num serif">${DATA.dishes.length}</div><div class="stat-label">道菜</div></div>
+      <div><div class="stat-num serif">${totalLogs}</div><div class="stat-label">次记录</div></div>
+      <div><div class="stat-num serif">${cats.length-1}</div><div class="stat-label">个类别</div></div>
+    </div>
+  </section>
+  ${feat?`
+  <div class="section-head"><span class="section-title">今日推荐</span><span class="section-tip">主厨最近在练的一道</span></div>
+  <article class="feature" onclick="go('#/dish/${feat.id}')">
+    <div class="feature-img"><img src="${esc(feat.cover)}" alt="${esc(feat.name)}" loading="lazy"></div>
+    <div class="feature-body">
+      <span class="feature-kicker">Today's Pick</span>
+      <div class="feature-name serif">${esc(feat.name)}</div>
+      <div class="feature-en">${esc(feat.en||"")}</div>
+      <p class="feature-intro">${esc(feat.intro||"")}</p>
+      <div class="feature-meta"><span>${esc(feat.time||"")}</span><span>${esc(feat.serve||"")}</span><span>${esc(feat.level||"")}</span></div>
+    </div>
+  </article>`:""}
+
+  <div class="section-head">
+    <span class="section-title">全部菜品</span>
+    ${editMode?`<button class="ghost-btn solid" onclick="openEditor(-1)">+ 新增一道菜</button>`:`<span class="section-tip">按类别翻</span>`}
+  </div>
+  <div class="filters">${cats.map(c=>`<button class="chip ${c===filter?'on':''}" onclick="setFilter('${esc(c)}')">${esc(c)}</button>`).join("")}</div>
+
+  <div class="grid">
+    ${list.map(d=>`
+      <article class="dish-card" onclick="go('#/dish/${d.id}')">
+        <div class="dish-pic">
+          <img src="${esc(d.cover)}" alt="${esc(d.name)}" loading="lazy">
+          <span class="dish-tag">${esc(d.cat||"")}</span>
+          ${editMode?`<button class="dish-edit" onclick="event.stopPropagation();openEditor(${DATA.dishes.indexOf(d)})">✎</button>`:""}
+          <button class="dish-add ${cart[d.id]?'in':''}" data-id="${d.id}" onclick="event.stopPropagation();addToCart('${d.id}')">${cart[d.id]?'✓':'+'}</button>
+        </div>
+        <div class="dish-text">
+          <span class="dish-name serif">${esc(d.name)}</span>
+          <span class="dish-en">${esc(d.en||"")}</span>
+          <div class="dish-meta"><span>${esc(d.time||"")}</span><span>${"·".repeat(d.spicy||0)||"清淡"}</span></div>
+        </div>
+      </article>`).join("")}
+  </div>
+
+  ${logs.length?`
+  <div class="section-head"><span class="section-title">最近下厨</span><span class="section-tip">每次改了什么，都记在这</span></div>
+  <div class="logs">
+    ${logs.map(l=>`<div class="log-row" onclick="go('#/dish/${l.id}')">
+      <span class="log-date">${esc((l.date||"").slice(5))}</span>
+      <span class="log-main"><span class="log-name serif">${esc(l.dish)}</span><span class="log-note">${esc(l.note)}</span></span>
+    </div>`).join("")}
+  </div>`:""}
+  <div style="height:60px"></div>`;
+  syncCartUI();
+}
+function setFilter(c){ filter=c; renderHome(); }
+
+/* ---------- 详情 ---------- */
+function renderDetail(d){
+  const logs=getLogs(d);
+  document.getElementById("app").innerHTML=`
+  <div class="detail">
+    <button class="back" onclick="go('#/')">← 返回菜单</button>
+    <div class="dish-hero">
+      <img src="${esc(d.cover)}" alt="${esc(d.name)}">
+      <span class="dish-hero-tag">${esc(d.cat||"")}</span>
+    </div>
+    <div class="dish-title-row">
+      <div><h1 class="dish-title serif">${esc(d.name)}</h1><div class="dish-title-en">${esc(d.en||"")}</div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        ${editMode?`<button class="ghost-btn" onclick="openEditor(${DATA.dishes.indexOf(d)})">编辑这道菜</button>`:""}
+        <span style="font-size:12px;color:var(--ink3);letter-spacing:.08em">${esc(d.level||"")} 难度</span>
+      </div>
+    </div>
+    <p class="dish-intro">${esc(d.intro||"")}</p>
+
+    <div class="spec">
+      <div class="spec-cell"><div class="spec-k">耗时</div><div class="spec-v">${esc(d.time||"—")}</div></div>
+      <div class="spec-cell"><div class="spec-k">份量</div><div class="spec-v">${esc(d.serve||"—")}</div></div>
+      <div class="spec-cell"><div class="spec-k">辣度</div><div class="spec-v">${"🌶".repeat(d.spicy||0)||"—"}</div></div>
+      <div class="spec-cell"><div class="spec-k">特点</div><div class="spec-v">${esc((d.tags&&d.tags[0])||"—")}</div></div>
+    </div>
+
+    <div class="block">
+      <div class="block-title"><span class="t serif">食材</span><span class="n">INGREDIENTS</span></div>
+      <div class="ing">${(d.ingredients||[]).map(([n,a])=>`<div class="ing-name">${esc(n)}</div><div class="ing-amt">${esc(a)}</div>`).join("")}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-title"><span class="t serif">做法</span><span class="n">METHOD</span></div>
+      ${(d.steps||[]).map((s,i)=>`<div class="step">
+        <div class="step-no">${String(i+1).padStart(2,"0")}</div>
+        <div class="step-body"><div class="step-t">${esc(s.t)}</div>
+        ${s.tip?`<div class="step-tip"><b>关键</b>${esc(s.tip)}</div>`:""}</div>
+      </div>`).join("")}
+    </div>
+
+    <div class="block">
+      <div class="block-title"><span class="t serif">我的记录</span><span class="n">${logs.length} LOGS</span></div>
+      <div class="log-list">
+        ${logs.length?logs.map(l=>`<div class="log-item">
+          <div class="log-h"><span class="log-d">${esc(l.date)}</span>
+          ${l.ver?`<span class="log-ver">${esc(l.ver)}</span>`:""}
+          <span class="stars">${"★".repeat(l.star||0)}${"☆".repeat(5-(l.star||0))}</span></div>
+          <div class="log-text">${esc(l.note)}</div></div>`).join(""):`<div style="font-size:13px;color:var(--ink3)">还没有记录</div>`}
+      </div>
+      <button class="log-add" onclick="addLog('${d.id}')">+ 记一条这次的心得</button>
+    </div>
+  </div>
+  <div class="action-bar"><div class="action-inner">
+    <button class="btn-primary ${cart[d.id]?'done':''}" id="addBtn" onclick="addToCart('${d.id}')">
+      ${cart[d.id]?`已在今晚菜单 · ${cart[d.id]} 份`:"加入今晚菜单"}
+    </button>
+  </div></div>`;
+  syncCartUI();
+}
+
+function addLog(id){
+  const d=getDish(id);
+  if(!d) return;
+  const note=prompt("这次做的记录（调整了什么、火候、问题）：");
+  if(!note) return;
+  const star=parseInt(prompt("打个分（1–5）：","4")||"4",10);
+  const today=new Date().toISOString().slice(0,10);
+  d.logs=d.logs||[];
+  d.logs.push({date:today,ver:"新增",star:isNaN(star)?4:star,note});
+  saveLocal(); markDirty(true);
+  toast(dirty?"已记录，记得点右上角「保存并上线」":"已记录");
+  renderDetail(d);
+}
+
+/* ---------- 编辑模式 ---------- */
+function tapBrand(){
+  if(editMode){ go('#/'); return; }
+  brandTaps++;
+  clearTimeout(brandTimer);
+  brandTimer=setTimeout(()=>{brandTaps=0;},1800);
+  if(brandTaps>=5){
+    brandTaps=0;
+    enterEdit();
+  }else if(brandTaps>=3){
+    toast(`再点 ${5-brandTaps} 下进入编辑模式`,900);
+  }else{
+    go('#/');
+  }
+}
+function enterEdit(){
+  editMode=true;
+  document.getElementById("editBar").classList.add("on");
+  document.body.style.paddingTop="38px";
+  toast("编辑模式已开启");
+  route();
+  updateSyncBadge();
+}
+function exitEdit(){
+  editMode=false;
+  document.getElementById("editBar").classList.remove("on");
+  document.body.style.paddingTop="0";
+  route();
+}
+
+/* ---------- 表单编辑器 ---------- */
+const CATS=["冷菜","热炒","硬菜","汤锅","主食","甜品"];
+let formImages={};
+
+function openEditor(idx){
+  editingIndex=idx;
+  const d=idx>=0?DATA.dishes[idx]:{id:uid(),name:"",en:"",cat:"热炒",cover:"",intro:"",tags:["","",""],time:"",level:"★☆☆",serve:"",spicy:0,ingredients:[["",""]],steps:[{t:"",tip:""}],logs:[]};
+  document.getElementById("formTitle").textContent = idx>=0?"编辑菜品":"新增菜品";
+  document.getElementById("formBody").innerHTML = `
+    <div class="field">
+      <label class="label">封面图</label>
+      <div class="cover-drop" onclick="document.getElementById('coverFile').click()">
+        <img class="cover-preview" id="coverPreview" src="${esc(d.cover||"")}" alt="">
+        <div class="cover-drop-text">点这里换一张照片<small>直接从手机相册选，会自动压缩</small></div>
+      </div>
+      <input type="file" id="coverFile" accept="image/*" style="display:none" onchange="pickCover(this)">
+    </div>
+    <div class="field">
+      <label class="label">菜名</label>
+      <input class="input" id="f_name" value="${esc(d.name)}" placeholder="比如：葱油焖鸡">
+    </div>
+    <div class="field">
+      <label class="label">英文名（选填）</label>
+      <input class="input" id="f_en" value="${esc(d.en||"")}" placeholder="Scallion Braised Chicken">
+    </div>
+    <div class="field">
+      <label class="label">一句话介绍</label>
+      <textarea class="textarea" id="f_intro" rows="2" placeholder="这道菜的关键是什么？">${esc(d.intro||"")}</textarea>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="label">分类</label>
+        <select class="select" id="f_cat">${CATS.map(c=>`<option ${c===d.cat?"selected":""}>${c}</option>`).join("")}</select></div>
+      <div class="field"><label class="label">耗时</label><input class="input" id="f_time" value="${esc(d.time||"")}" placeholder="45 分钟"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label class="label">份量</label><input class="input" id="f_serve" value="${esc(d.serve||"")}" placeholder="3–4 人"></div>
+      <div class="field"><label class="label">难度</label>
+        <select class="select" id="f_level">${["★☆☆","★★☆","★★★"].map(c=>`<option ${c===d.level?"selected":""}>${c}</option>`).join("")}</select></div>
+      <div class="field"><label class="label">辣度 0–3</label><input class="input" id="f_spicy" type="number" min="0" max="3" value="${d.spicy||0}"></div>
+    </div>
+    <div class="field">
+      <label class="label">食材</label>
+      <div id="ingList"></div>
+      <button class="ghost-btn" style="margin-top:6px" onclick="addIngRow()">+ 加一行</button>
+    </div>
+    <div class="field">
+      <label class="label">做法（一行一步，想写要点就用 | 隔开）</label>
+      <textarea class="textarea" id="f_steps" rows="7" placeholder="鸡斩块，冷水下锅焯两分钟 | 一定要沥干，否则溅油">${(d.steps||[]).map(s=>esc(s.t)+(s.tip?" | "+esc(s.tip):"")).join("\n")}</textarea>
+      <div class="hint">例：冷油下葱白，小火炸到焦黄 | 葱发黑就苦，宁可早捞</div>
+    </div>
+    <div class="field">
+      <label class="label">制作记录（一行一次，格式：日期｜版本｜评分｜心得）</label>
+      <textarea class="textarea" id="f_logs" rows="4" placeholder="2026-12-06｜v1｜4｜第一次做，盐多了">${(d.logs||[]).map(l=>`${l.date}｜${l.ver||""}｜${l.star||""}｜${l.note}`).join("\n")}</textarea>
+      <div class="hint">评分写 1–5；版本写不写都行</div>
+    </div>
+    <div class="field">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+        <input type="checkbox" id="f_featured" ${d.featured?"checked":""}> 设为首页「今日推荐」
+      </label>
+    </div>
+    <div style="height:10px"></div>
+  `;
+
+  // 食材行
+  document.getElementById("ingList").innerHTML="";
+  (d.ingredients||[["",""]]).forEach(([n,a])=>addIngRow(n,a));
+
+  document.getElementById("formFoot").innerHTML=`
+    <button class="ghost-btn" style="flex:.8;padding:14px" onclick="deleteDish(${idx})" ${idx<0?"disabled style='flex:.8;padding:14px;opacity:.35'":""}>删除</button>
+    <button class="btn-primary" style="flex:2" onclick="saveDish()">保存</button>`;
+  formImages={cover: d.cover||""};
+  document.getElementById("formMask").classList.add("on");
+  document.getElementById("form").classList.add("on");
+}
+
+function addIngRow(n="",a=""){
+  const box=document.getElementById("ingList");
+  const row=document.createElement("div");
+  row.className="ing-row";
+  row.innerHTML=`<input class="input ing-n" placeholder="食材" value="${esc(n)}">
+    <input class="input ing-a" placeholder="用量" value="${esc(a)}">
+    <button class="ing-del" onclick="this.parentNode.remove()">×</button>`;
+  box.appendChild(row);
+}
+
+async function pickCover(input){
+  const f=input.files[0]; if(!f) return;
+  const dataUrl=await compressImage(f);
+  formImages.cover=dataUrl;
+  document.getElementById("coverPreview").src=dataUrl;
+  toast("图片已选，保存时会一起上传");
+}
+
+function compressImage(file,maxW,quality){
+  maxW=maxW||1400; quality=quality||0.82;
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const ratio=Math.min(1,maxW/img.width);
+      const w=Math.round(img.width*ratio), h=Math.round(img.height*ratio);
+      const c=document.createElement("canvas");
+      c.width=w; c.height=h;
+      const ctx=c.getContext("2d");
+      ctx.imageSmoothingQuality="high";
+      ctx.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg",quality));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("图片读取失败"));};
+    img.src=url;
+  });
+}
+
+function closeForm(){
+  document.getElementById("formMask").classList.remove("on");
+  document.getElementById("form").classList.remove("on");
+}
+
+function parseSteps(txt){
+  return txt.split("\n").map(s=>s.trim()).filter(Boolean).map(line=>{
+    const i=line.indexOf("|");
+    if(i<0) return {t:line.trim(),tip:""};
+    return {t:line.slice(0,i).trim(), tip:line.slice(i+1).trim()};
+  });
+}
+function parseLogs(txt){
+  return txt.split("\n").map(s=>s.trim()).filter(Boolean).map(line=>{
+    const p=line.split("｜").map(x=>x.trim());
+    return {date:p[0]||"", ver:p[1]||"", star:parseInt(p[2]||"0",10)||0, note:p[3]||p.slice(3).join("｜")||""};
+  });
+}
+
+function saveDish(){
+  const name=document.getElementById("f_name").value.trim();
+  if(!name){ toast("至少填个菜名"); return; }
+  const ings=[...document.querySelectorAll("#ingList .ing-row")].map(r=>{
+    const n=r.querySelector(".ing-n").value.trim();
+    const a=r.querySelector(".ing-a").value.trim();
+    return n?[n,a]:null;
+  }).filter(Boolean);
+
+  const obj={
+    id: editingIndex>=0?DATA.dishes[editingIndex].id:uid(),
+    name,
+    en: document.getElementById("f_en").value.trim(),
+    cat: document.getElementById("f_cat").value,
+    cover: formImages.cover||"",
+    featured: document.getElementById("f_featured").checked,
+    intro: document.getElementById("f_intro").value.trim(),
+    tags: [],
+    time: document.getElementById("f_time").value.trim(),
+    level: document.getElementById("f_level").value,
+    serve: document.getElementById("f_serve").value.trim(),
+    spicy: parseInt(document.getElementById("f_spicy").value||"0",10),
+    ingredients: ings,
+    steps: parseSteps(document.getElementById("f_steps").value),
+    logs: parseLogs(document.getElementById("f_logs").value)
+  };
+  obj.tags=[obj.cat, obj.time?obj.time+"内":""].filter(Boolean);
+
+  if(obj.featured) DATA.dishes.forEach(d=>{d.featured=false;});
+  if(editingIndex>=0) DATA.dishes[editingIndex]=obj;
+  else DATA.dishes.push(obj);
+
+  saveLocal(); markDirty(true);
+  closeForm();
+  toast("已保存到本机，点「保存并上线」发布",2500);
+  route();
+}
+
+function deleteDish(idx){
+  if(idx<0) return;
+  if(!confirm("确定删掉这道菜？")) return;
+  DATA.dishes.splice(idx,1);
+  saveLocal(); markDirty(true);
+  closeForm(); route(); toast("已删除");
+}
+
+/* ---------- GitHub 同步 ---------- */
+function ghConfig(){
+  try{ return JSON.parse(localStorage.getItem(LS_GH)||"null"); }catch(e){ return null; }
+}
+function ghHeaders(token){
+  return {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"};
+}
+function updateSyncBadge(){
+  const dot=document.getElementById("syncDot"), txt=document.getElementById("syncText");
+  if(!dot) return;
+  const cfg=ghConfig();
+  if(!cfg || !cfg.token){
+    dot.className="dot off"; txt.textContent="本地编辑 · 未配置上线";
+  }else if(dirty){
+    dot.className="dot off"; txt.textContent="有未发布的改动";
+  }else{
+    dot.className="dot"; txt.textContent="已同步 "+ (cfg.owner||"");
+  }
+}
+
+function openSettings(){
+  const cfg=ghConfig()||{};
+  document.getElementById("formTitle").textContent="同步设置";
+  document.getElementById("formBody").innerHTML=`
+    <div class="gh-box">
+      <h5>这套东西怎么运作</h5>
+      <p>页面是静态的，内容存在你的 GitHub 仓库里。在这里填一次仓库信息，以后每次改完点「保存并上线」，网页就会自动更新，不需要再碰任何后台。</p>
+    </div>
+    <div class="field"><label class="label">GitHub 用户名</label>
+      <input class="input" id="g_owner" value="${esc(cfg.owner||"")}" placeholder="比如 zhangsan"></div>
+    <div class="field"><label class="label">仓库名</label>
+      <input class="input" id="g_repo" value="${esc(cfg.repo||"")}" placeholder="比如 zaobian"></div>
+    <div class="field"><label class="label">分支</label>
+      <input class="input" id="g_branch" value="${esc(cfg.branch||"main")}" placeholder="main"></div>
+    <div class="field"><label class="label">Fine-grained Token</label>
+      <input class="input" id="g_token" type="password" value="${esc(cfg.token||"")}" placeholder="github_pat_...">
+      <div class="hint">GitHub 设置 → Developer settings → Fine-grained tokens，只勾选这个仓库的 Contents: Read and write。只存在你这台设备的浏览器里。</div>
+    </div>
+    <div class="field"><label class="label">图片访问前缀（自动）</label>
+      <input class="input" id="g_cdn" value="${esc(cfg.cdn||"")}" placeholder="https://cdn.jsdelivr.net/gh/用户/仓库@main"></div>
+    <div style="height:8px"></div>`;
+  document.getElementById("formFoot").innerHTML=`
+    <button class="ghost-btn" style="flex:1;padding:14px" onclick="resetToRemote()">拉取线上</button>
+    <button class="btn-primary" style="flex:2" onclick="saveSettings()">保存设置</button>`;
+  document.getElementById("formMask").classList.add("on");
+  document.getElementById("form").classList.add("on");
+}
+
+function saveSettings(){
+  const owner=document.getElementById("g_owner").value.trim();
+  const repo=document.getElementById("g_repo").value.trim();
+  const branch=document.getElementById("g_branch").value.trim()||"main";
+  const token=document.getElementById("g_token").value.trim();
+  let cdn=document.getElementById("g_cdn").value.trim();
+  if(!cdn && owner && repo) cdn=`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}`;
+  localStorage.setItem(LS_GH, JSON.stringify({owner,repo,branch,token,cdn}));
+  updateSyncBadge();
+  closeForm();
+  toast(owner&&repo&&token?"设置已保存":"已保存，还差仓库信息");
+}
+
+async function ghPutFile(path, base64Content, message){
+  const cfg=ghConfig();
+  const url=`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+  let sha=null;
+  try{
+    const r=await fetch(url,{headers:ghHeaders(cfg.token)});
+    if(r.ok){ const j=await r.json(); sha=j.sha; }
+  }catch(e){}
+  const body={message, content:base64Content, branch:cfg.branch||"main"};
+  if(sha) body.sha=sha;
+  const res=await fetch(url,{method:"PUT",headers:ghHeaders(cfg.token),body:JSON.stringify(body)});
+  if(!res.ok){
+    const t=await res.text();
+    throw new Error("GitHub 返回 "+res.status+"："+t.slice(0,120));
+  }
+  return res.json();
+}
+
+function toBase64(str){
+  const bytes=new TextEncoder().encode(str);
+  let bin="";
+  bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin);
+}
+
+async function publishAll(){
+  const cfg=ghConfig();
+  if(!cfg||!cfg.token||!cfg.owner||!cfg.repo){
+    toast("先去「同步设置」填仓库信息",2600);
+    openSettings();
+    return;
+  }
+  const btn=document.getElementById("saveBtn");
+  const old=btn.innerHTML;
+  btn.innerHTML='<span class="spin"></span>上传中…';
+  btn.disabled=true;
+  try{
+    // 1. 上传新图
+    let count=0;
+    for(const d of DATA.dishes){
+      if(d.cover && d.cover.startsWith("data:image/")){
+        const base64=d.cover.split(",")[1];
+        const fname=`assets/${d.id}-${Date.now()}.jpg`;
+        await ghPutFile(fname, base64, `上传图片 ${d.name}`);
+        d.cover=`${cfg.cdn}/${fname}`;
+        count++;
+      }
+    }
+    // 2. 写入 data.json
+    const clean=JSON.parse(JSON.stringify(DATA));
+    await ghPutFile("data.json", toBase64(JSON.stringify(clean,null,2)), `更新菜谱 ${new Date().toLocaleString("zh-CN")}`);
+
+    saveLocal(); markDirty(false);
+    btn.innerHTML=old; btn.disabled=false;
+    toast("已上线，30 秒后刷新页面就能看到",3000);
+    route();
+  }catch(err){
+    btn.innerHTML=old; btn.disabled=false;
+    toast("失败："+err.message,5000);
+  }
+}
+
+/* ---------- 启动 ---------- */
+document.getElementById("mask").addEventListener("click", closeCart);
+window.addEventListener("hashchange", route);
+window.addEventListener("scroll", ()=>{
+  document.getElementById("top").classList.toggle("scrolled", window.scrollY>10);
+});
+boot();
+</script>
+</body>
+</html>
